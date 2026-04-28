@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Literasi Digital | Pengembangan Diri</title>
+    <!-- Tailwind CSS untuk styling responsif dan modern -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts untuk tipografi yang nyaman dibaca oleh orang dewasa -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome untuk ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        // Konfigurasi tema warna Tailwind
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#1E40AF', // Biru profesional
+                        secondary: '#F59E0B', // Aksen amber/emas untuk motivasi
+                        dark: '#1F2937',
+                        light: '#F3F4F6'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Animasi transisi halus */
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Styling tambahan untuk modal */
+        #modal-overlay {
+            backdrop-filter: blur(4px);
+            display: none;
+        }
+        #modal-overlay.active {
+            display: flex;
+        }
+    </style>
+</head>
+<body class="bg-light font-sans text-dark antialiased">
+
+    <!-- Navigasi -->
+    <nav class="bg-white shadow-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <i class="fa-solid fa-book-open text-primary text-2xl mr-3"></i>
+                    <span class="font-bold text-xl text-primary tracking-tight">Literasi Digital</span>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <span class="hidden md:inline-block text-sm text-gray-500">Selamat datang, Pembelajar Sepanjang Hayat!</span>
+                    <div class="w-8 h-8 rounded-full bg-secondary text-white flex items-center justify-center font-bold">
+                        A
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header / Hero Section (Tema Motivasi) -->
+    <header class="bg-gradient-to-r from-primary to-blue-800 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center md:text-left flex flex-col md:flex-row items-center">
+            <div class="md:w-2/3 md:pr-10">
+                <h1 class="text-4xl md:text-5xl font-bold mb-4 leading-tight fade-in">
+                    Tingkatkan Potensi Anda di Era Digital
+                </h1>
+                <p class="text-lg md:text-xl text-blue-100 mb-8 fade-in" style="animation-delay: 0.2s;">
+                    "Belajar di usia dewasa bukanlah tanda ketertinggalan, melainkan bukti bahwa Anda terus bertumbuh." Kuasai teknologi untuk karir dan kehidupan yang lebih baik.
+                </p>
+                <button onclick="scrollToModules()" class="bg-secondary hover:bg-yellow-500 text-white font-bold py-3 px-8 rounded-full transition duration-300 shadow-lg transform hover:-translate-y-1 fade-in" style="animation-delay: 0.4s;">
+                    Mulai Perjalanan Anda <i class="fa-solid fa-arrow-right ml-2"></i>
+                </button>
+            </div>
+            <div class="md:w-1/3 mt-10 md:mt-0 hidden md:block fade-in" style="animation-delay: 0.6s;">
+                <!-- Menggunakan ilustrasi SVG bawaan agar cepat dimuat -->
+                <svg class="w-full h-auto text-blue-200 opacity-80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path>
+                </svg>
+            </div>
+        </div>
+    </header>
+
+    <!-- Progress Harian (Mendorong Pengembangan Diri) -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 relative z-10">
+        <div class="bg-white rounded-xl shadow-lg p-6 flex flex-col md:flex-row items-center justify-between border-t-4 border-secondary">
+            <div class="flex items-center mb-4 md:mb-0">
+                <div class="p-3 rounded-full bg-blue-100 text-primary mr-4">
+                    <i class="fa-solid fa-chart-line text-xl"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold text-lg">Progres Belajar Anda</h3>
+                    <p class="text-gray-500 text-sm">Konsistensi adalah kunci kesuksesan.</p>
+                </div>
+            </div>
+            <div class="w-full md:w-1/2">
+                <div class="flex justify-between text-sm mb-1">
+                    <span class="font-medium text-primary">Modul Diselesaikan</span>
+                    <span class="font-bold" id="progress-text">0/4 Modul</span>
+                </div>
+                <div class="w-full bg-gray-200 rounded-full h-2.5">
+                    <div id="progress-bar" class="bg-secondary h-2.5 rounded-full transition-all duration-500" style="width: 0%"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modul Pembelajaran -->
+    <main id="modules-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="text-center mb-12">
+            <h2 class="text-3xl font-bold text-gray-800 mb-4">Pilih Jalur Pengembangan Diri Anda</h2>
+            <div class="w-24 h-1 bg-secondary mx-auto rounded"></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8">
+            
+            <!-- Kartu Modul 1 -->
+            <div class="bg-white rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 overflow-hidden flex flex-col module-card" data-id="1">
+                <div class="p-8 flex-grow">
+                    <div class="w-14 h-14 rounded-xl bg-blue-50 text-primary flex items-center justify-center text-2xl mb-6">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">Keamanan Siber Dasar</h3>
+                    <p class="text-gray-600 mb-4 leading-relaxed">
+                        Pahami cara melindungi data pribadi, mengenali penipuan (phishing), dan berselancar di internet dengan aman. Bangun ketenangan pikiran Anda di dunia maya.
+                    </p>
+                </div>
+                <div class="bg-gray-50 px-8 py-4 border-t border-gray-100 flex justify-between items-center">
+                    <span class="text-sm text-gray-500"><i class="fa-regular fa-clock mr-1"></i> 30 Menit</span>
+                    <button onclick="openModal('Keamanan Siber Dasar', 'Ketenangan pikiran berawal dari kewaspadaan. Mari pelajari cara mengamankan jejak digital Anda hari ini.', 1)" class="text-primary font-semibold hover:text-blue-800 transition">
+                        Mulai Belajar <i class="fa-solid fa-chevron-right text-xs ml-1"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Kartu Modul 2 -->
+            <div class="bg-white rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 overflow-hidden flex flex-col module-card" data-id="2">
+                <div class="p-8 flex-grow">
+                    <div class="w-14 h-14 rounded-xl bg-green-50 text-green-600 flex items-center justify-center text-2xl mb-6">
+                        <i class="fa-solid fa-bolt"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">Produktivitas Digital</h3>
+                    <p class="text-gray-600 mb-4 leading-relaxed">
+                        Tingkatkan efisiensi kerja Anda dengan alat kolaborasi online, manajemen waktu digital, dan aplikasi cloud. Kerja lebih cerdas, bukan lebih keras.
+                    </p>
+                </div>
+                <div class="bg-gray-50 px-8 py-4 border-t border-gray-100 flex justify-between items-center">
+                    <span class="text-sm text-gray-500"><i class="fa-regular fa-clock mr-1"></i> 45 Menit</span>
+                    <button onclick="openModal('Produktivitas Digital', 'Waktu adalah aset berharga Anda. Mari kuasai alat yang membantu Anda mengelolanya dengan lebih baik.', 2)" class="text-primary font-semibold hover:text-blue-800 transition">
+                        Mulai Belajar <i class="fa-solid fa-chevron-right text-xs ml-1"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Kartu Modul 3 -->
+            <div class="bg-white rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 overflow-hidden flex flex-col module-card" data-id="3">
+                <div class="p-8 flex-grow">
+                    <div class="w-14 h-14 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center text-2xl mb-6">
+                        <i class="fa-solid fa-comments"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">Komunikasi Online Efektif</h3>
+                    <p class="text-gray-600 mb-4 leading-relaxed">
+                        Etika mengirim email, melakukan rapat virtual (Zoom/Meet), dan membangun jaringan profesional melalui platform digital secara elegan.
+                    </p>
+                </div>
+                <div class="bg-gray-50 px-8 py-4 border-t border-gray-100 flex justify-between items-center">
+                    <span class="text-sm text-gray-500"><i class="fa-regular fa-clock mr-1"></i> 40 Menit</span>
+                    <button onclick="openModal('Komunikasi Online Efektif', 'Kata-kata yang Anda ketik mewakili karakter Anda. Pelajari seni komunikasi digital yang berwibawa.', 3)" class="text-primary font-semibold hover:text-blue-800 transition">
+                        Mulai Belajar <i class="fa-solid fa-chevron-right text-xs ml-1"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Kartu Modul 4 -->
+            <div class="bg-white rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 overflow-hidden flex flex-col module-card" data-id="4">
+                <div class="p-8 flex-grow">
+                    <div class="w-14 h-14 rounded-xl bg-red-50 text-red-500 flex items-center justify-center text-2xl mb-6">
+                        <i class="fa-solid fa-fingerprint"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">Mengelola Jejak Digital</h3>
+                    <p class="text-gray-600 mb-4 leading-relaxed">
+                        Apa yang Anda bagikan di internet bersifat permanen. Pelajari cara membangun reputasi dan citra diri (Personal Branding) yang positif secara online.
+                    </p>
+                </div>
+                <div class="bg-gray-50 px-8 py-4 border-t border-gray-100 flex justify-between items-center">
+                    <span class="text-sm text-gray-500"><i class="fa-regular fa-clock mr-1"></i> 35 Menit</span>
+                    <button onclick="openModal('Mengelola Jejak Digital', 'Citra online Anda adalah resume masa depan Anda. Mari bentuk jejak digital yang membanggakan.', 4)" class="text-primary font-semibold hover:text-blue-800 transition">
+                        Mulai Belajar <i class="fa-solid fa-chevron-right text-xs ml-1"></i>
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Kutipan Motivasi -->
+    <section class="bg-dark text-white py-16 mt-8">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+            <i class="fa-solid fa-quote-left text-4xl text-gray-600 mb-6 relative -left-4"></i>
+            <h2 class="text-2xl md:text-3xl font-light italic leading-relaxed mb-6">
+                Teknologi tidak akan menggantikan manusia hebat, tetapi manusia yang menggunakan teknologi akan menggantikan mereka yang tidak.
+            </h2>
+            <p class="text-secondary font-semibold uppercase tracking-wider">Investasi Terbaik adalah Pada Diri Sendiri</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-400 py-8 text-center border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-4">
+            <p>&copy; 2026 Aplikasi Media Pembelajaran "Literasi Digital". Hak Cipta Dilindungi.</p>
+        </div>
+    </footer>
+
+    <!-- Modal Interaktif (Simulasi Pembelajaran) -->
+    <div id="modal-overlay" class="fixed inset-0 z-[100] bg-gray-900 bg-opacity-50 items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-lg w-full transform scale-95 transition-transform duration-300" id="modal-content">
+            <div class="p-6 md:p-8">
+                <div class="flex justify-between items-start mb-4">
+                    <h3 id="modal-title" class="text-2xl font-bold text-gray-800">Judul Modul</h3>
+                    <button onclick="closeModal()" class="text-gray-400 hover:text-gray-600 transition">
+                        <i class="fa-solid fa-xmark text-xl"></i>
+                    </button>
+                </div>
+                
+                <div class="bg-yellow-50 border-l-4 border-secondary p-4 mb-6 rounded-r">
+                    <p id="modal-motivation" class="text-gray-700 italic">Kata-kata motivasi...</p>
+                </div>
+                
+                <p class="text-gray-600 mb-8 line-clamp-3">Materi pembelajaran akan ditampilkan di sini. Dalam versi nyata, ini akan berisi video, artikel, atau kuis interaktif yang dirancang khusus untuk pembelajaran orang dewasa (Andragogi).</p>
+                
+                <div class="flex flex-col sm:flex-row justify-end space-y-3 sm:space-y-0 sm:space-x-3">
+                    <button onclick="closeModal()" class="px-6 py-2 border border-gray-300 rounded-lg text-gray-700 font-medium hover:bg-gray-50 transition">
+                        Nanti Saja
+                    </button>
+                    <button id="btn-complete" onclick="completeModule()" class="px-6 py-2 bg-primary text-white rounded-lg font-medium hover:bg-blue-800 transition shadow-md">
+                        Saya Sudah Paham (Selesaikan)
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script Logika Aplikasi -->
+    <script>
+        let currentModuleId = null;
+        let completedModules = new Set();
+        const totalModules = 4;
+
+        function scrollToModules() {
+            document.getElementById('modules-section').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function openModal(title, motivation, id) {
+            currentModuleId = id;
+            document.getElementById('modal-title').textContent = title;
+            document.getElementById('modal-motivation').textContent = `"${motivation}"`;
+            
+            const overlay = document.getElementById('modal-overlay');
+            const content = document.getElementById('modal-content');
+            
+            // Cek jika sudah selesai
+            const btnComplete = document.getElementById('btn-complete');
+            if(completedModules.has(id)) {
+                btnComplete.textContent = "Sudah Diselesaikan";
+                btnComplete.classList.remove('bg-primary');
+                btnComplete.classList.add('bg-green-600');
+                btnComplete.disabled = true;
+                btnComplete.classList.add('opacity-50', 'cursor-not-allowed');
+            } else {
+                btnComplete.textContent = "Saya Sudah Paham (Selesaikan)";
+                btnComplete.classList.add('bg-primary');
+                btnComplete.classList.remove('bg-green-600', 'opacity-50', 'cursor-not-allowed');
+                btnComplete.disabled = false;
+            }
+
+            overlay.classList.add('active');
+            setTimeout(() => {
+                content.classList.remove('scale-95');
+                content.classList.add('scale-100');
+            }, 10);
+        }
+
+        function closeModal() {
+            const overlay = document.getElementById('modal-overlay');
+            const content = document.getElementById('modal-content');
+            
+            content.classList.remove('scale-100');
+            content.classList.add('scale-95');
+            
+            setTimeout(() => {
+                overlay.classList.remove('active');
+                currentModuleId = null;
+            }, 300);
+        }
+
+        function completeModule() {
+            if (currentModuleId && !completedModules.has(currentModuleId)) {
+                completedModules.add(currentModuleId);
+                updateProgress();
+                
+                // Beri efek visual pada kartu
+                const card = document.querySelector(`.module-card[data-id="${currentModuleId}"]`);
+                if(card) {
+                    card.classList.add('ring-2', 'ring-green-500');
+                    const btn = card.querySelector('button');
+                    btn.innerHTML = 'Selesai <i class="fa-solid fa-check text-xs ml-1"></i>';
+                    btn.classList.remove('text-primary');
+                    btn.classList.add('text-green-600');
+                }
+                
+                closeModal();
+                
+                // Apresiasi kecil
+                if(completedModules.size === totalModules) {
+                    setTimeout(() => {
+                        alert("Luar Biasa! Anda telah menyelesaikan semua modul Literasi Digital. Teruslah berkembang!");
+                    }, 500);
+                }
+            }
+        }
+
+        function updateProgress() {
+            const count = completedModules.size;
+            const percentage = (count / totalModules) * 100;
+            
+            document.getElementById('progress-text').textContent = `${count}/${totalModules} Modul`;
+            document.getElementById('progress-bar').style.width = `${percentage}%`;
+        }
+        
+        // Menutup modal jika klik di luar area konten
+        document.getElementById('modal-overlay').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>
